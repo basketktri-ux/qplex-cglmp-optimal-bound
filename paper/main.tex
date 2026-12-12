@@ -28,7 +28,7 @@
 \author{Yusuf Kaan \"{O}\u{g}\"{u}t\\[3pt]
 {\small Claude Opus 5.5 (Anthropic) and OpenAI Codex (GPT-6.2 Astra)}\\[-1pt]
 {\footnotesize AI contributors}}
-\date{Revised 25 November 2026}
+\date{Revised 12 December 2026}
 \begin{document}
 \maketitle
 
@@ -44,7 +44,9 @@ For biased weights we exhibit a rational qplex correlation and an integer matrix
 certifying that it lies outside $\qone$. The general upper bound follows from a separate
 computer-assisted proof. Fixed dual witnesses cover the four-dimensional weight domain,
 including a neighbourhood of the optimum where the dual multipliers vary quadratically.
-The accompanying verifier checks the witnesses in exact arithmetic using the Python standard library.
+A second certificate shows that the bound survives when the common prior is replaced by
+no-signalling for Bob's two measurements only.
+The accompanying verifiers check the witnesses in exact arithmetic using the Python standard library.
 \end{abstract}
 
 \section{Introduction}
@@ -69,11 +71,13 @@ The standard measurements on a maximally entangled qutrit pair give the smaller 
 \paragraph{Results.}
 Write $\Tq=2+2/\sqrt3$. Sections~3 and~4 prove the unbiased upper bound and identify
 $\Tq$ with the maximum over $\qone$. The first-level value $3.1547$ was reported numerically
-in Table~1 of Ref.~\cite{NPA2008}. Section~5 compares the attaining example with the almost-quantum set.
+in Table~1 of Ref.~\cite{NPA2008} and in closed form by Anoman~\cite{Anoman2021}. Section~5 compares the attaining example with the almost-quantum set.
 Section~6 establishes two properties of the full model. A biased correlation has no
 level-1 moment matrix (\cref{prop:biasedQ1}), yet the score of every correlation is at most
 $\Tq$ (\cref{thm:main}). Thus the two sets have the same maximum in this Bell direction,
 even though the qplex model also contains points outside $\qone$.
+\Cref{sec:weak} weakens the no-signalling assumption of the model to the two measurements that Bob
+actually performs and proves the same bound (\cref{thm:weak}).
 
 \section{Setting}
 
@@ -95,16 +99,23 @@ a \emph{germ} is a subset of $\Delta$ in which every pair (including a vector wi
 $\tfrac1{12}\le p\cdot q\le\tfrac16$; a \emph{qplex} is a maximal germ. For quantum states and a SIC,
 $\tr\rho\sigma = 12\,p\cdot q-1$, so the interval is $0\le\tr\rho\sigma\le1$. Bob's measurement with outcomes
 $b$ is described by weights $\gamma_b\ge0$ and normalised response vectors $v_b$ with $\sum_b\gamma_b v_b=c$,
-where $c=(1/9,\dots,1/9)$. The Urgleichung for $d=3$ reads
+where $c=(1/9,\dots,1/9)$. In Ref.~\cite{GuptaPienaar2026}, this componentwise normalisation follows from
+Eq.~(3.2) there and $\sum_b\Pr(b\mid R_i)=1$ for each reference outcome $R_i$.
+The Urgleichung for $d=3$ reads
 $\Pr(b\mid p) = \sum_i [4p_i-\tfrac13]\, 9\gamma_b (v_b)_i = \gamma_b(36\,p\cdot v_b-3)$.
+This is the $d=3$ form of Eqs.~(3.1)--(3.5) of Ref.~\cite{GuptaPienaar2026}.
 
 \subsection{Bipartite qplex correlations}
 In the model of Ref.~\cite{GuptaPienaar2026}, Bob holds a prior $s$ in a qplex. Alice's setting $x$ and outcome $a$ (probability $\mu^x_a$) update Bob's state
-to $u^x_a$, with $\sum_a\mu^x_a u^x_a=s$ for both $x$ (no-signalling). The joint distribution is
+to $u^x_a$, with $\sum_a\mu^x_a u^x_a=s$ for both $x$ (no-signalling); this common-prior condition is the
+total-probability relation stated between Eqs.~(3.16) and~(3.17) of that reference.
+The joint distribution is
 \begin{equation}\label{eq:joint}
 p(a,b\mid x,y) = \mu^x_a\,\gamma^y_b\,(36\,u^x_a\cdot v^y_b-3),
 \end{equation}
-where all $u^x_a$ and $v^y_b$ belong to one qplex. We call the box \emph{unbiased} if $\mu^x_a=\gamma^y_b=1/3$ and
+where all $u^x_a$ and $v^y_b$ belong to one qplex. Equation~\eqref{eq:joint} is Eq.~(3.5) of
+Ref.~\cite{GuptaPienaar2026} multiplied by Alice's outcome probability $\mu^x_a$.
+We call the box \emph{unbiased} if $\mu^x_a=\gamma^y_b=1/3$ and
 $s=c$.
 
 \subsection{Bloch coordinates}
@@ -216,7 +227,10 @@ $p=\tfrac19(1+2A\cdot B)\ge0$, so \cref{thm:flat} applies.
 \end{proof}
 
 \begin{remark}
-Table~1 of Ref.~\cite{NPA2008} gives the first-level value $3.1547$. If one omits
+Table~1 of Ref.~\cite{NPA2008} gives the first-level value $3.1547$. Anoman's thesis~\cite[Remarque~5.2, p.~59]{Anoman2021}
+writes it as $2+2\sqrt{1/3}$ for the first-order relaxation with positivity constraints and lists explicit
+vectors that attain it. That passage does not include a proof of the upper bound, which \cref{thm:Q1max} supplies.
+If one omits
 $p(ab|xy)\ge0$ the level-1 SDP returns 4 (cf.\ the footnote in Ref.~\cite{NavascuesWunderlich2010}).
 Our SDP reproduces $3.1547005$ with positivity imposed.
 \end{remark}
@@ -413,6 +427,80 @@ The original search also found nearly two-outcome weight vectors with scores aro
 for instance with $\mu^0\approx(0.4445,0.5555,0)$. These observations were used to explore
 the weight domain before constructing the global certificate.
 
+\section{No-signalling for the performed measurements only}\label{sec:weak}
+
+The condition $\sum_a\mu^x_au^x_a=s$ for both $x$ is an equality between vectors in $\mathbb R^9$.
+It makes Bob's marginals independent of $x$ for every measurement he could perform. The Bell experiment
+itself only tests the two measurements $y\in\{0,1\}$. We now drop the common prior and keep
+\begin{equation}\label{eq:weakNS}
+p(b\mid x=0,y)=p(b\mid x=1,y)\quad\text{for all }y,b,
+\qquad\text{that is,}\qquad \gamma^y_b\,(S^0-S^1)\cdot B^y_b=0,
+\end{equation}
+where $S^x=\sum_a\mu^x_aA^x_a$. All germ conditions and Bob's normalisation stay in place.
+
+\begin{theorem}[Bound without a common prior]\label{thm:weak}
+For all weights $\mu^x_a,\gamma^y_b$ and all germs $\{u^x_a,v^y_b\}$ with $\sum_b\gamma^y_bv^y_b=c$ that satisfy \eqref{eq:weakNS},
+the correlations \eqref{eq:joint} obey $I_3\le\Tq$. The bound is attained, and equality requires
+$\mu^0=\mu^1=(1/3,1/3,1/3)$.
+\end{theorem}
+
+\begin{remark}[Projection does not reduce this to \cref{thm:main}]\label{rem:projection}
+Let $\Pi$ project orthogonally onto the span of the $B^y_b$ with $\gamma^y_b>0$. Replacing every $A^x_a$ by
+$\Pi A^x_a$ changes no probability and turns \eqref{eq:weakNS} into $\Pi S^0=\Pi S^1$. It can however violate
+the germ condition between two of Alice's vectors. In the notation of Section~2.5 take
+$u^0_0=f_{(i\sqrt3/2,\,1/2)}$, $u^0_1=f_{(-i\sqrt3/2,\,1/2)}$, $u^0_2=u^1_a=c$ and
+$v^0_b=v^1_b=f_{\frac23(\omega^{-b},0)}$ with $\mu^0=(\frac12,\frac12,0)$ and all other weights $1/3$.
+These vectors have rational coordinates, form a germ and satisfy \eqref{eq:weakNS} with $S^0\ne S^1$.
+Here $u^0_0\cdot u^0_1=1/12$, whereas the projected vectors have inner product $5/72<1/12$.
+A separate certificate is therefore used.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:weak}]
+We follow the four steps of Section~\ref{sec:general} and state what changes.
+
+\emph{Step 1.} With the same homogenised vectors,
+$\bigl(\sum_a\tilde a_{0,a}-\sum_a\tilde a_{1,a}\bigr)\cdot\tilde b_{y,b}=p(b\mid0,y)-p(b\mid1,y)=0$, and the product with
+$e_0$ vanishes because both weight vectors sum to one. In \eqref{eq:Psi} the equality
+$X(\chi_{A_0}-\chi_{A_1})=0$ is therefore kept only in the row of $e_0$ and the six rows of
+$\tilde b_{y,b}$. The six rows of $\tilde a_{x,a}$ are dropped. Every other constraint holds as before, also for zero
+weights. Let $\Psi_{\rm w}(\mu)\ge\Psi(\mu)$ be the value of this relaxation, so that $I_3\le\Psi_{\rm w}(\mu)$.
+
+\emph{Step 2.} Dropping those rows means that the multiplier $w_3$ must vanish on the six rows of Alice.
+For such $y$ with $Z(y)\PSD0$ and $u,z_A\ge0$, the pairing of $w_3$ with a feasible $X$ is again zero,
+and $\Psi_{\rm w}(\mu)\le f_y(\mu)$ with the same convex function $f_y$ as in \eqref{eq:fy}.
+
+\emph{Step 3.} The same \NBOX{} outer boxes are used. Repeated bisection (79 splits) refines them into 937 leaves.
+Each leaf carries a rational $y$ with $w_3$ zero on Alice's rows, $u,z_A\ge0$ and $Z(y)\succ0$. On 786 leaves $f_y$ is
+evaluated at all 16 vertices. The other 151 are first intersected with the weight domain, and $f_y$ is
+evaluated at the vertices of the resulting product of two polygons. The largest value is
+\[
+\frac{206746029152003861}{65536000000000000}\approx3.1546940,
+\]
+about $6.5\cdot10^{-6}$ below $\Tq$. Convexity extends the bound to each leaf.
+
+\emph{Step 4.} A new quadratic family $y(\delta)$, with $w_3$ zero on Alice's rows in all its coefficients,
+satisfies the hypotheses of \cref{lem:scaled} with $m_0=29/200$, and its objective has no linear term and
+$-Q\succeq\frac{59}{200}I$. The remainder bounds are
+\[
+e_1\le13.109,\quad e_2\le4.724,\quad b_2\le10^{-6},\quad r_3\le32.562,\quad r_4\le1.533 .
+\]
+With $R=1/125$ they give $R(e_1+b_2)+R^2e_2<0.1052<m_0$ and $Rr_3+R^2r_4<0.2606<59/200$.
+The sign-constrained multipliers are treated as in Section~\ref{sec:general}. Hence the score is strictly below
+$\Tq$ for $0<|\delta|\le R$, which covers the 16 inner boxes apart from $\bar\mu$.
+
+Equality thus forces $\mu=\bar\mu$. The Gupta--Pienaar example has a common prior and attains the bound.
+\end{proof}
+
+\begin{remark}[Uniform weights need no no-signalling]
+If $\mu^x_a=1/3$, the Fourier argument of \cref{thm:flat} gives $I_3\le\Tq$ for arbitrary $S^0,S^1$ and arbitrary $\gamma$.
+The vectors $\tilde A_x=\sum_a\omega^a\tilde a_{x,a}$ have no $e_0$ component and
+$\|\tilde A_x\|^2=\frac13\sum_a|A^x_a|^2-|S^x|^2\le1$. For $\tilde B_y=\sum_b\omega^b\tilde b_{y,b}$, Bob's normalisation and
+$\tilde b_{y,b}\cdot\tilde b_{y,b'}\ge0$ give $\|\tilde B_y\|^2=1-3\sum_{b<b'}\tilde b_{y,b}\cdot\tilde b_{y,b'}\le1$.
+The class sums still add up to one, so the projector certificate applies to the Gram matrix of
+$(\tilde A_0,\tilde A_1,\tilde B_0,\tilde B_1)$. Equality needs $\|\tilde A_x\|=1$ and hence $S^0=S^1=0$. Together with
+\cref{thm:weak}, every maximiser therefore has the common prior $s=c$ even though it was not assumed.
+\end{remark}
+
 \section{Discussion}
 
 For the Gupta--Pienaar single-system construction, qplex geometry and macroscopic locality
@@ -420,6 +508,9 @@ give the same maximum of $I_3$. The rational example in \cref{prop:biasedQ1} cla
 scope of that equality. Its CGLMP value is $391/144\approx2.7153$, below both maxima,
 but its fixed marginal and joint probabilities preclude a level-1 Gram matrix. The CGLMP
 score alone cannot detect this failure of macroscopic locality.
+
+\Cref{thm:weak} shows that the value $\Tq$ does not depend on reading no-signalling as an equality
+of priors. No-signalling for the two measurements in the experiment is enough.
 
 The Gupta--Pienaar maximiser also distinguishes $\qone$ from $\qab$ in this scenario.
 Whether local orthogonality~\cite{Fritz2013} or information causality~\cite{Pawlowski2009}
@@ -438,9 +529,16 @@ for the fixed certificates using the original quadratic-field arithmetic, derive
 form of the unbiased certificate, constructed the rational biased example and its separating
 matrix, and revised the manuscript. Both named systems are credited as AI contributors.
 
+Section~\ref{sec:weak} was added in December 2026. OpenAI Codex (GPT-6.2 Sol) computed its certificate,
+Claude Opus 5.5 wrote the analytical argument and edited this revision, and Gemini 4 Neon wrote the
+exact-arithmetic verifier without importing the earlier code. GPT-6.2 Astra refereed the result. Gemini 4 Carbon and Claude
+Sonnet 5.5 matched the model in Section~2 to the equations of Ref.~\cite{GuptaPienaar2026}. No human expert has
+refereed the paper.
+
 \section*{Code and data availability}
-The supplement includes the fixed witnesses, a verifier using the Python standard library,
-and the original search programs. Numerical discovery used NumPy~\cite{NumPy2020},
+The supplement includes the fixed witnesses, verifiers using the Python standard library,
+and the original search programs. It is available at
+\url{https://github.com/basketktri-ux/qplex-cglmp-optimal-bound}. Numerical discovery used NumPy~\cite{NumPy2020},
 SciPy~\cite{SciPy2020} and CVXPY~\cite{CVXPY2016} with Clarabel~\cite{Clarabel2024}
 and SCS~\cite{SCS2016}.
 
@@ -456,6 +554,11 @@ from the Bell coefficients and the equalities in \eqref{eq:Psi}. The data files 
 \texttt{boxes.json} (dyadic leaves and rational dual multipliers) and \texttt{local.json}
 (change of basis and quadratic dual coefficients). They contain rational numbers or pairs of
 rationals representing $a+b\sqrt3$, so no optimisation solver is needed.
+
+The certificate of \cref{thm:weak} has its own verifier, which imports no code from the first one:
+\begin{center}\texttt{python3 weak-no-signalling/verify\_weak\_ns.py}\end{center}
+It reads \texttt{certificate/boxes.json} for the subdivision, and \texttt{outer.json} (937 leaves) and
+\texttt{local.json} (quadratic family) from \texttt{weak-no-signalling/}. It also rechecks the attaining example.
 
 
 \clearpage

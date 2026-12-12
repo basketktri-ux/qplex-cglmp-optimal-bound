@@ -1,6 +1,6 @@
 # The optimal three-outcome CGLMP value in the Gupta–Pienaar qplex model
 
-**Yusuf Kaan Öğüt** · AI contributors: Claude Opus 5.5 (Anthropic) and OpenAI Codex (GPT-6.2 Astra) · November 2026
+**Yusuf Kaan Öğüt** · AI contributors: Claude Opus 5.5 (Anthropic) and OpenAI Codex (GPT-6.2 Astra) · November 2026, revised December 2026
 
 *Türkçe özet aşağıda.*
 
@@ -15,8 +15,11 @@ conjecture that they cannot. This repository contains a proof of that conjecture
 
 Along the way:
 
+- **New in December 2026:** the same bound holds without a common prior, if no-signalling is required only for the two
+  measurements Bob performs (Theorem 14, [`weak-no-signalling/`](weak-no-signalling/)).
 - For uniform weights and a flat prior, a short Fourier argument with a rank-two projector certificate.
 - Every unbiased qplex box lies in the macroscopically local set Q1, and max over Q1 of I₃ is exactly 2 + 2/√3.
+  Anoman's 2021 thesis (Remarque 5.2) already states this value with vectors that attain it. The upper bound is proved here.
 - The maximising box lies outside the almost-quantum set Q1+AB.
 - A rational biased qplex box with I₃ = 391/144 lies outside Q1, with an exact integer separating matrix.
 - The general bound is computer-assisted: 858 outer boxes with rational dual certificates, plus a quadratic local
@@ -26,12 +29,13 @@ Along the way:
 
 | Path | Contents |
 |---|---|
-| `CGLMP-qplex-paper.pdf` | The paper (10 pages) |
+| `CGLMP-qplex-paper.pdf` | The paper (12 pages) |
 | `Qplex-CGLMP-herkes-icin-ozet.pdf` | Four-page general-audience summary in Turkish |
 | `paper/` | TeX sources of the paper (`main.tex`) and of the summary (`herkes_icin.tex`) |
 | `certificate/` | Fixed certificates (`biased.json`, `boxes.json`, `local.json`) and the verifier |
+| `weak-no-signalling/` | Certificate and verifier for the bound without a common prior (Theorem 14) |
 | `independent-checks/` | A second, separately written checker for Proposition 10 and Theorem 11 |
-| `discovery/` | The original numerical search programs and their data (not needed for verification) |
+| `discovery/` | The original numerical search programs and their data, with an index (not needed for verification) |
 
 ## Verifying the proof
 
@@ -50,7 +54,15 @@ Outer region verified: 858 certified boxes and 16 inner boxes.
 Local upper bound verified at |delta| <= 1/125. The two regions cover the full domain.
 ```
 
-The independent checker rebuilds the dual slack from the formula in the paper. It checks box coverage by exact
+The bound without a common prior has its own verifier (about 4 seconds):
+
+```bash
+python3 weak-no-signalling/verify_weak_ns.py
+```
+
+It should end with `ALL 5 EXACT-ARITHMETIC CHECKS PASSED`.
+
+For the main theorem, the independent checker rebuilds the dual slack from the formula in the paper. It checks box coverage by exact
 volume and disjoint interiors instead of recursion, and uses its own ℚ(√3) arithmetic (`k3.py`):
 
 ```bash
@@ -63,8 +75,9 @@ To rebuild the PDFs: `cd paper && tectonic main.tex` (or XeLaTeX + BibTeX).
 ## Status and caveats
 
 - Not peer reviewed. No human expert has checked the argument yet.
-- Step 1 of Theorem 11 (the reduction to Alice's weights) rests on our reading of the Gupta–Pienaar model. This is
-  the step that most deserves a sceptical look.
+- Step 1 of Theorem 11 (the reduction to Alice's weights) rests on our reading of the Gupta–Pienaar model. Section 2 of
+  the paper now cites the equation of their paper behind each assumption, and Theorem 14 removes the common-prior
+  assumption. This is still the step that most deserves a sceptical look.
 - Claude produced the original method and the first certificate code, so its later audit is not fully independent.
 
 ## Contributions
@@ -75,6 +88,10 @@ first draft, and later audited the final version. OpenAI Codex (GPT-6.2 Astra) r
 separate checker, derived the projector form of the unbiased certificate, constructed the rational biased example
 and revised the manuscript. Gemini 4 Neon reviewed the manuscript and suggested improvements.
 
+For the December 2026 revision, OpenAI Codex (GPT-6.2 Sol) computed the new certificate, Claude Opus 5.5 wrote the analytical
+argument and edited the text, Gemini 4 Neon wrote the new verifier, and GPT-6.2 Astra refereed the result. Gemini 4 Carbon
+and Claude Sonnet 5.5 matched the model to the equations of Gupta and Pienaar.
+
 ---
 
 ## Türkçe özet
@@ -83,6 +100,11 @@ Gupta ve Pienaar, qplex modellerinin üç sonuçlu CGLMP Bell testinde 2 + 2/√
 gösterdi. Bunun aşılıp aşılamayacağını açık soru olarak bıraktılar ve aşılamayacağını tahmin ettiler. Bu depo, o
 tahminin kanıtını içeriyor: Ağırlıklar, başlangıç durumu ve qplex ne seçilirse seçilsin puan 2 + 2/√3'ü geçemez.
 Eşitlik ancak Alice'in sonuçları eşit olasılıklıyken mümkün.
+
+**Aralık 2026'da eklenen sonuç:** Aynı sınır daha zayıf bir varsayımla da geçerli. Alice'in iki ayarının Bob'da aynı
+başlangıç durumunu vermesi gerekmiyor. Bob'un yaptığı iki ölçümde sinyal olmaması yetiyor (Teorem 14). Bu sonucun
+sertifikası ve ayrı doğrulayıcısı `weak-no-signalling/` klasöründe. Kontrol yaklaşık 4 saniye sürüyor:
+`python3 weak-no-signalling/verify_weak_ns.py`.
 
 Genel durumun kanıtı bilgisayar destekli ve tamamen tam aritmetikle (kesirler ve a + b√3 sayıları) kontrol ediliyor.
 Kontrol için `python3 certificate/verify.py` komutunu çalıştırman yeterli. Sadece Python'un standart kütüphanesi
