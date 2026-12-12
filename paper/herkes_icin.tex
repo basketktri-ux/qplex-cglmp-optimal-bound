@@ -56,7 +56,7 @@
 {\sffamily\small HERKES İÇİN ÖZET}\\[6pt]
 {\sffamily\bfseries\huge Qplex'ler ne kadar ileri gidebilir?}\\[6pt]
 {\large Kuantum fiziğinin temellerindeki açık bir sorunun cevabı}\\[10pt]
-{\sffamily\bfseries Yusuf Kaan Öğüt}{\sffamily\small \;·\; 25 Kasım 2026}\\[2pt]
+{\sffamily\bfseries Yusuf Kaan Öğüt}{\sffamily\small \;·\; 25 Kasım 2026, güncelleme 12 Aralık 2026}\\[2pt]
 {\sffamily\small Yapay zekâ katkısı: Claude Opus 5.5 (Anthropic) ve OpenAI Codex (GPT-6.2 Astra)}
 \end{tcolorbox}
 
@@ -168,6 +168,9 @@ olmadığında başlıyor. Simetri bozulunca zarif matematiksel kısayollar çal
   \item \textbf{“Neredeyse kuantum” ile karşılaştırma.} Gupta–Pienaar'ın örneği, fizikçilerin “neredeyse
         kuantum” dediği daha dar kümenin dışında kalıyor, çünkü o kümenin tavanı 2,915.
   \item \textbf{Genel durum: bilgisayar destekli kanıt.} Bir sonraki bölümün konusu.
+  \item \textbf{Daha zayıf bir varsayımla aynı tavan (Aralık 2026).} Modelde Alice'in hangi soruyu aldığı Bob'un
+        başlangıç durumunu hiç değiştirmiyor. Bu şartı gevşettik ve sadece Bob'un oyunda yaptığı iki ölçümde sinyal
+        olmamasını istedik. Tavan yine 3,1547 çıktı. Bu sonucun kendi sertifikası ve ayrı bir doğrulayıcısı var.
 \end{enumerate}
 
 %==========================================================
@@ -253,10 +256,10 @@ kapladığını farklı bir yöntemle kontrol ederek yeniden hesapladı. Bütün
 \begin{itemize}[leftmargin=*]
   \item Sonucu henüz hiçbir insan uzman incelemedi ve hakemli bir dergide yayımlanmadı.
   \item Kanıtın ilk adımı, Gupta–Pienaar modelini doğru okuduğumuz varsayımına dayanıyor. Bu adım en çok
-        şüpheyle bakılmayı hak eden yer.
+        şüpheyle bakılmayı hak eden yer. Aralık 2026'da her varsayımı onların makalesindeki denklemle eşleştirdik.
   \item Yöntemi ve ilk kodu Claude ürettiği için Claude'un yaptığı denetim tam anlamıyla bağımsız sayılmaz.
 \end{itemize}
-Bu nedenle makale, modelin yazarlarından Jacques Pienaar'a iletildi.
+Bu nedenle makalenin Kasım 2026 sürümü, modelin yazarlarından Jacques Pienaar'a iletildi.
 \end{dikkat}
 
 %==========================================================
@@ -282,10 +285,11 @@ Bu nedenle makale, modelin yazarlarından Jacques Pienaar'a iletildi.
 Yusuf Kaan Öğüt & Soruyu seçti, problemi eşit olmayan ağırlıklara genişletmeyi önerdi, süreci yönetti ve
                   makalenin sorumluluğunu taşıyor. \\
 Claude Opus 5.5 (Anthropic) & İlk kanıtları, bilgisayar aramasını, sertifikaları ve ilk taslağı üretti.
-                  Son sürümü hakem gibi denetledi. \\
+                  Son sürümü hakem gibi denetledi. Aralık 2026 ekinin analitik kısmını yazdı. \\
 OpenAI Codex (GPT-6.2 Astra) & Kanıtları gözden geçirdi, ayrı bir doğrulayıcı yazdı, zarif izdüşüm
-                  biçimini ve kesirli örneği buldu, makaleyi revize etti. \\
-Gemini 4 Neon & Makaleyi bağımsız olarak değerlendirdi ve öneriler verdi. \\
+                  biçimini ve kesirli örneği buldu, makaleyi revize etti. Aralık 2026 ekini hakem gibi denetledi. \\
+OpenAI Codex (GPT-6.2 Sol) & Aralık 2026 ekinin sertifikasını hesapladı. \\
+Gemini 4 Neon & Makaleyi değerlendirip öneriler verdi. Aralık 2026 ekinin doğrulayıcısını yazdı. \\
 \bottomrule
 \end{tabularx}
 
@@ -293,7 +297,9 @@ Gemini 4 Neon & Makaleyi bağımsız olarak değerlendirdi ve öneriler verdi. \
 Teknik makale, bütün sertifikalar ve kodlar GitHub'da herkese açık:\par
 \href{https://github.com/basketktri-ux/qplex-cglmp-optimal-bound}{\color{ana}\texttt{github.com/basketktri-ux/qplex-cglmp-optimal-bound}}\par
 Kontrol etmek için depoyu indirip ana klasörde şu komutu çalıştırman yeterli, ek kurulum gerekmiyor:\par
-\texttt{python3 certificate/verify.py}
+\texttt{python3 certificate/verify.py}\par
+Aralık 2026 ekinin kontrolü yaklaşık 4 saniye sürüyor:\par
+\texttt{python3 weak-no-signalling/verify\_weak\_ns.py}
 \end{sezgi}
 
 \subsection*{Kaynaklar}

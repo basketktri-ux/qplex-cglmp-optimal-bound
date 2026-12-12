@@ -30,7 +30,7 @@ Along the way:
 | Path | Contents |
 |---|---|
 | `CGLMP-qplex-paper.pdf` | The paper (12 pages) |
-| `Qplex-CGLMP-herkes-icin-ozet.pdf` | Four-page general-audience summary in Turkish |
+| `Qplex-CGLMP-herkes-icin-ozet.pdf` | Five-page general-audience summary in Turkish |
 | `paper/` | TeX sources of the paper (`main.tex`) and of the summary (`herkes_icin.tex`) |
 | `certificate/` | Fixed certificates (`biased.json`, `boxes.json`, `local.json`) and the verifier |
 | `weak-no-signalling/` | Certificate and verifier for the bound without a common prior (Theorem 14) |
@@ -110,6 +110,6 @@ Genel durumun kanıtı bilgisayar destekli ve tamamen tam aritmetikle (kesirler 
 Kontrol için `python3 certificate/verify.py` komutunu çalıştırman yeterli. Sadece Python'un standart kütüphanesi
 gerekiyor ve yaklaşık 35 saniye sürüyor.
 
-Herkes için yazılmış dört sayfalık Türkçe anlatım: `Qplex-CGLMP-herkes-icin-ozet.pdf`.
+Herkes için yazılmış beş sayfalık Türkçe anlatım: `Qplex-CGLMP-herkes-icin-ozet.pdf`.
 
 Not: Sonuç henüz hakemli bir dergide yayımlanmadı ve hiçbir insan uzman tarafından incelenmedi.
