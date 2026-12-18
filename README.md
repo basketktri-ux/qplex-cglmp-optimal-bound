@@ -7,8 +7,9 @@
 ## Result
 
 Gupta and Pienaar ([arXiv:2606.07485](https://arxiv.org/abs/2606.07485)) found qplex correlations with CGLMP value
-2 + 2/√3 ≈ 3.1547 for d = 3. At the end of their Section 3 they leave open whether qplexes can go higher, and they
-conjecture that they cannot. This repository contains a proof of that conjecture within their construction:
+2 + 2/√3 ≈ 3.1547 for d = 3. In version 2 of their paper they left open whether qplexes can go higher, and they
+conjectured that they cannot. Version 3 includes a proof for the unbiased case that is based on this work. This
+repository contains a proof of the full conjecture within their construction:
 
 > For all outcome weights, priors and germs, the qplex correlations satisfy I₃ ≤ 2 + 2/√3.
 > The bound is attained, and equality forces uniform weights on Alice's side for both settings.
@@ -74,7 +75,12 @@ To rebuild the PDFs: `cd paper && tectonic main.tex` (or XeLaTeX + BibTeX).
 
 ## Status and caveats
 
-- Not peer reviewed. No human expert has checked the argument yet.
+- Not peer reviewed.
+- The unbiased case (Theorem 1: uniform weights, flat prior) has been checked by the authors of the model. Gupta and
+  Pienaar state in Appendix A of [arXiv:2606.07485v3](https://arxiv.org/abs/2606.07485v3) (16 December 2026) that they
+  independently verified and reproduced the proof, which they rewrote in their own notation.
+- No human expert has checked the other results yet. This includes the general bound (Theorem 11) and the bound without
+  a common prior (Theorem 14).
 - Step 1 of Theorem 11 (the reduction to Alice's weights) rests on our reading of the Gupta–Pienaar model. Section 2 of
   the paper now cites the equation of their paper behind each assumption, and Theorem 14 removes the common-prior
   assumption. This is still the step that most deserves a sceptical look.
@@ -97,9 +103,9 @@ and Claude Sonnet 5.5 matched the model to the equations of Gupta and Pienaar.
 ## Türkçe özet
 
 Gupta ve Pienaar, qplex modellerinin üç sonuçlu CGLMP Bell testinde 2 + 2/√3 ≈ 3,1547 puanına ulaşabildiğini
-gösterdi. Bunun aşılıp aşılamayacağını açık soru olarak bıraktılar ve aşılamayacağını tahmin ettiler. Bu depo, o
-tahminin kanıtını içeriyor: Ağırlıklar, başlangıç durumu ve qplex ne seçilirse seçilsin puan 2 + 2/√3'ü geçemez.
-Eşitlik ancak Alice'in sonuçları eşit olasılıklıyken mümkün.
+gösterdi. Makalelerinin 2. sürümünde bunun aşılıp aşılamayacağını açık soru olarak bıraktılar ve aşılamayacağını
+tahmin ettiler. Bu depo, o tahminin kanıtını içeriyor: Ağırlıklar, başlangıç durumu ve qplex ne seçilirse seçilsin
+puan 2 + 2/√3'ü geçemez. Eşitlik ancak Alice'in sonuçları eşit olasılıklıyken mümkün.
 
 **Aralık 2026'da eklenen sonuç:** Aynı sınır daha zayıf bir varsayımla da geçerli. Alice'in iki ayarının Bob'da aynı
 başlangıç durumunu vermesi gerekmiyor. Bob'un yaptığı iki ölçümde sinyal olmaması yetiyor (Teorem 14). Bu sonucun
@@ -112,4 +118,8 @@ gerekiyor ve yaklaşık 35 saniye sürüyor.
 
 Herkes için yazılmış beş sayfalık Türkçe anlatım: `Qplex-CGLMP-herkes-icin-ozet.pdf`.
 
-Not: Sonuç henüz hakemli bir dergide yayımlanmadı ve hiçbir insan uzman tarafından incelenmedi.
+Not: Sonuç henüz hakemli bir dergide yayımlanmadı. Yansız durumu (Teorem 1: eşit ağırlıklar, düz başlangıç durumu)
+modelin yazarları kontrol etti: Gupta ve Pienaar, [arXiv:2606.07485v3](https://arxiv.org/abs/2606.07485v3) sürümünün
+Ek A bölümünde (16 Aralık 2026) kanıtı bağımsız olarak doğrulayıp yeniden ürettiklerini yazıyor. Diğer sonuçları,
+genel sınır (Teorem 11) ve ortak başlangıç durumu gerektirmeyen sınır (Teorem 14) dahil, henüz hiçbir insan uzman
+incelemedi.

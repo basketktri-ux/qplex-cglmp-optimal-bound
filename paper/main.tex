@@ -28,7 +28,7 @@
 \author{Yusuf Kaan \"{O}\u{g}\"{u}t\\[3pt]
 {\small Claude Opus 5.5 (Anthropic) and OpenAI Codex (GPT-6.2 Astra)}\\[-1pt]
 {\footnotesize AI contributors}}
-\date{Revised 12 December 2026}
+\date{Revised 18 December 2026}
 \begin{document}
 \maketitle
 
@@ -532,8 +532,12 @@ matrix, and revised the manuscript. Both named systems are credited as AI contri
 Section~\ref{sec:weak} was added in December 2026. OpenAI Codex (GPT-6.2 Sol) computed its certificate,
 Claude Opus 5.5 wrote the analytical argument and edited this revision, and Gemini 4 Neon wrote the
 exact-arithmetic verifier without importing the earlier code. GPT-6.2 Astra refereed the result. Gemini 4 Carbon and Claude
-Sonnet 5.5 matched the model in Section~2 to the equations of Ref.~\cite{GuptaPienaar2026}. No human expert has
-refereed the paper.
+Sonnet 5.5 matched the model in Section~2 to the equations of Ref.~\cite{GuptaPienaar2026}.
+
+In Appendix~A of \href{https://arxiv.org/abs/2606.07485v3}{arXiv:2606.07485v3} (16 December 2026), Gupta and
+Pienaar state that they independently verified and reproduced the proof of the unbiased bound (\cref{thm:flat}), which
+had been communicated to them. No human expert has checked the other results, including \cref{thm:main,thm:weak}, and
+the paper has not been peer reviewed.
 
 \section*{Code and data availability}
 The supplement includes the fixed witnesses, verifiers using the Python standard library,
